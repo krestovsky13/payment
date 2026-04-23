@@ -1,0 +1,23 @@
+[app]
+debug = true
+api_key = "secret-api-key"
+outbox_poll_interval=5
+
+
+[db]
+dialect = "postgresql"
+driver = "asyncpg"
+#host = "localhost"
+host = "postgres"
+port = 5432
+database = "postgres"
+user = "postgres"
+password = "postgres"
+echo = true
+
+[mq]
+#host = "localhost"
+host = "rabbitmq"
+port = 5672
+user = "guest"
+password = "guest"

@@ -1,0 +1,71 @@
+[project]
+name = "payment"
+version = "0.1.0"
+description = "Asynchronous payment processing microservice"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.18.4",
+    "asyncpg>=0.31.0",
+    "dishka>=1.10.0",
+    "fastapi[standard]>=0.135.3",
+    "faststream[rabbit]>=0.6.7",
+    "greenlet>=3.4.0",
+    "mypy>=1.20.1",
+    "pydantic>=2.13.0",
+    "pydantic-settings>=2.13.1",
+    "ruff>=0.15.10",
+    "sqlalchemy>=2.0.49",
+    "uvicorn>=0.44.0",
+]
+
+[tool.mypy]
+files = [
+    "src",
+]
+exclude = "^.*alembic.*$"
+
+[tool.ruff]
+exclude = [
+    ".git",
+    ".mypy_cache",
+    ".data",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".idea",
+    "cmd",
+]
+
+line-length = 121
+indent-width = 4
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "ASYNC",
+    "E",
+    "F",
+    "UP",
+    "B",
+    "SIM",
+    "I",
+    "C4",
+    "LOG",
+    "S",
+    "Q"
+]
+ignore = ["B027", "S311"]
+
+fixable = ["ALL"]
+unfixable = []
+
+[tool.ruff.lint.per-file-ignores]
+"src/application/ports/uow.py" = ["UP046"] # dishka + generic
+"src/application/ports/mq.py" = ["UP046"] # dishka + generic
+"src/infrastructure/mq/handlers/utils.py" = ["UP047"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"
+skip-magic-trailing-comma = false
+line-ending = "auto"
